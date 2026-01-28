@@ -1,47 +1,47 @@
-/** app/components/Navbar.tsx */
 "use client";
-import React, { useEffect, useState } from "react";
 
-const sections = ["home", "experience", "projects", "resume", "contact"];
+import React from "react";
 
-export default function Navbar() {
-  const [activeSection, setActiveSection] = useState("home");
-
-  useEffect(() => {
-    // Highlight active section when it enters viewport (50% visible)
-    const handler = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-    const observer = new IntersectionObserver(handler, { threshold: 0.5 });
-    // Observe all section elements by ID
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
-
+const Navbar = () => {
   return (
-    <nav 
-      className="sticky top-0 z-20 w-full bg-gray-800 bg-opacity-90 backdrop-blur-sm 
-                 flex items-center justify-center space-x-8 py-3 px-4 shadow-md"
-    >
-      {sections.map(id => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className={`text-lg capitalize tracking-wide transition-colors duration-300 
-            ${activeSection === id 
-                ? "text-white font-bold" 
-                : "text-gray-300 hover:text-gray-100"}`}
-        >
-          {id}
-        </a>
-      ))}
+    <nav className="w-full fixed top-0 z-50 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 shadow-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+        <div className="text-2xl font-bold tracking-tight">RM</div>
+        <ul className="flex space-x-6 text-sm font-medium">
+          <li>
+            <a href="#home" className="text-gray-900 hover:text-indigo-400 transition-colors duration-300">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#experience" className="text-gray-900 hover:text-indigo-400 transition-colors duration-300">
+              Experience
+            </a>
+          </li>
+          <li>
+            <a href="#skills" className="text-gray-900 hover:text-indigo-400 transition-colors duration-300">
+              Skills
+            </a>
+          </li>
+          <li>
+            <a href="#projects" className="text-gray-900 hover:text-indigo-400 transition-colors duration-300">
+              Projects
+            </a>
+          </li>
+          <li>
+            <a href="#interests" className="text-gray-900 hover:text-indigo-400 transition-colors duration-300">
+              Interests
+            </a>
+          </li>
+          <li>
+            <a href="#contact" className="text-gray-900 hover:text-indigo-400 transition-colors duration-300">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
     </nav>
   );
-}
+};
+
+export default Navbar;

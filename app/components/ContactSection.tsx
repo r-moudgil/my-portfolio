@@ -1,54 +1,61 @@
-import React from "react";
+'use client';
 
-export default function ContactSection() {
+import React from 'react';
+import { Mail, Phone, MapPin } from 'lucide-react';
+
+const ContactSection = () => {
+  const handleSubmit = (e: { preventDefault: () => void; }) => {
+    e.preventDefault();
+    alert("Thank you for your message!");
+  };
+
   return (
-    <section id="contact" className="bg-purple-200 py-12 px-8">
-      <h2 className="text-3xl font-bold mb-4 text-center text-purple-900">Contact</h2>
-      <p className="text-lg text-center text-gray-800 mb-8">Feel free to get in touch with me!</p>
-      {/* Contact Form */}
-      <form className="max-w-md mx-auto space-y-4">
-        <input 
-          type="text" 
-          placeholder="Your Name" 
-          className="w-full p-3 border-2 border-purple-300 rounded 
-                     focus:outline-none focus:border-purple-500"
-        />
-        <input 
-          type="email" 
-          placeholder="Your Email" 
-          className="w-full p-3 border-2 border-purple-300 rounded 
-                     focus:outline-none focus:border-purple-500"
-        />
-        <textarea 
-          placeholder="Your Message" 
-          className="w-full p-3 border-2 border-purple-300 rounded 
-                     focus:outline-none focus:border-purple-500 h-32"
-        />
-        <button 
-          type="submit" 
-          className="w-full bg-purple-600 text-white font-semibold py-3 px-6 rounded 
-                     hover:bg-purple-700 transition-colors duration-300"
-        >
-          Send Message
-        </button>
-      </form>
-      {/* Additional contact info */}
-      <div className="mt-8 text-center text-gray-800">
-        Or email me at{" "}
-        <a href="mailto:rmoudgil@umd.edu" className="text-purple-700 font-medium hover:underline">
-          rmoudgil@umd.edu
-        </a>
-        <br/>
-        Connect with me on{" "}
-        <a 
-          href="https://www.linkedin.com/in/rudrakshi-moudgil" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="text-purple-700 font-medium hover:underline"
-        >
-          LinkedIn
-        </a>.
+    <section id = "contact" className="max-w-5xl mx-auto bg-purple-100 py-12 px-8 mb-8 rounded-xl border border-gray-200 shadow">
+      <div className="max-w-5xl mx-auto px-4">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold">Get In Touch</h2>
+          <p className="text-gray-600 mt-4">
+            Feel free to reach out!
+          </p>
+        </div>
+        {/* Contact Info Cards and Form */}
+        <div className="grid grid-rows-1 lg:grid-rows-1 gap-8">
+          {/* Contact Info Cards */}
+          <div className="space-y-6">
+            <div className="flex items-start p-4 bg-gray-100 rounded-lg shadow">
+              <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-full">
+                <Mail className="w-6 h-6" />
+              </div>
+              <div className="ml-4">
+                <h3 className="text-lg font-semibold">Email</h3>
+                <p className="text-gray-600">rmoudgil@umd.edu</p>
+              </div>
+            </div>
+            <div className="flex items-start p-4 bg-gray-100 rounded-lg shadow">
+              <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-full">
+                <Phone className="w-6 h-6" />
+              </div>
+              <div className="ml-4">
+                <h3 className="text-lg font-semibold">Phone</h3>
+                <p className="text-gray-600">+1 (240) 389-2157</p>
+              </div>
+            </div>
+            <div className="flex items-start p-4 bg-gray-100 rounded-lg shadow">
+              <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-full">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div className="ml-4">
+                <h3 className="text-lg font-semibold">Location</h3>
+                <p className="text-gray-600">Open to reallocation</p>
+              </div>
+            </div>
+          </div>
+          {/* Contact Form */}
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default ContactSection;
