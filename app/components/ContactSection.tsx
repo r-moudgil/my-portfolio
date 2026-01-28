@@ -47,7 +47,7 @@ const ContactSection = () => {
               </div>
               <div className="ml-4">
                 <h3 className="text-lg font-semibold">Location</h3>
-                <p className="text-gray-600">Open to reallocation</p>
+                <p className="text-gray-600">Washington Metropolitan Area</p>
               </div>
             </div>
           </div>
