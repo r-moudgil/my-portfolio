@@ -49,7 +49,7 @@ export default function ProjectsSection() {
     {
       title: "SeaSure – Blockchain Traceability for Salmon Supply Chain",
       category: "Supply Chain/Blockchain",
-      imageSrc: "/Salmon-cooked.webp",
+      imageSrc: "/fish.png",
       alt: "Salmon supply chain being traced by blockchain",
       description: "Build an end-to-end traceability system to reduce seafood mislabeling and cut traceback time from day to second using on-chain records and incentives",
       outcomes: [
