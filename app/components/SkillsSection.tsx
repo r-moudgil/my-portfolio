@@ -12,7 +12,7 @@ export default function SkillsSection() {
     {
       icon: Database,
       title: 'Data Analystics & Business Intelligence',
-      description: 'SQL, ExcelPython, R, PowerBI, Google Analytics, KPI Tracking, ETL Processes, Data Processing, Data Pipelines, Buisness Process Modelling',
+      description: 'SQL, Excel, Python, R, PowerBI, Google Analytics, KPI Tracking, ETL Processes, Data Processing, Data Pipelines, Buisness Process Modelling',
       color: 'text-blue-600',
     },
     {
